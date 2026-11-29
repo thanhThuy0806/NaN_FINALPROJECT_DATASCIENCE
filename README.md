@@ -81,6 +81,15 @@
 ---
 
 ## 6. Cài đặt Môi trường
+Trước khi chạy, hãy lấy dữ liệu từ link Google Drive được cung cấp bên dưới. Thư mục dữ liệu trên Google Drive có dạng
+```
+data/
+|___ data/      # chứa các data cần thiết để chạy
+|___ chromadb/  # chứa vectordb
+```
+
+Tải nó về **giải nén**, **đặt 2 file trong thư mục đó ở gốc thư mục dự án**. Có thể lựa chọn **chạy từ đầu bao gồm cả tiền xử lý 1**, hoặc **chạy sau khi đã có vectordb** hoặc **bỏ qua tiền xử lý 1 và đi vào nội dung chính** vì đã có file `SteamGames_Clean_3.csv`.
+
 
 Dự án sử dụng **Conda** để quản lý môi trường (Python 3.12).
 
@@ -115,14 +124,7 @@ docker exec ollama ollama pull nomic-embed-text-v2-moe qwen3.5:2b
 
 > **Lưu ý:** `chroma-data/` (vector database đã tính sẵn) được chia sẻ riêng qua Google Drive vì không được commit lên Git. Tải về và đặt vào thư mục gốc dự án trước khi chạy notebook vectorDB.
 
-**Bước 7 có thể được bỏ** qua bằng cách tải các file dữ liệu trực tiếp từ link Google drive cung cấp sẵn ở bên dưới.
-```
-data/
-|___ data/      # chứa các data cần thiết để chạy
-|___ chromadb/  # chứa vectordb
-```
-
-Tải nó về **giải nén**, **đặt 2 file trong thư mục đó ở gốc thư mục dự án**
+**Bước 7 có thể được bỏ qua** qua bằng cách tải các file dữ liệu trực tiếp từ link Google drive cung cấp sẵn ở bên dưới.
 
 ---
 
