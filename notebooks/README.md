@@ -69,6 +69,7 @@ Dự án sử dụng Conda để quản lý môi trường. Các thành viên c�
 Mở **PowerShell** và chạy một trong hai lệnh sau:
 
 - **Cách 1: Kiểm tra lệnh `conda` có sẵn không:**
+
   ```powershell
   conda --version
   ```
@@ -77,7 +78,7 @@ Mở **PowerShell** và chạy một trong hai lệnh sau:
   ```powershell
   Test-Path "$env:USERPROFILE\miniconda3\Scripts\conda.exe"
   ```
-  *(Nếu trả về `True` là máy đã có Miniconda)*
+  _(Nếu trả về `True` là máy đã có Miniconda)_
 
 ### 2. Tải và cài đặt nhanh (nếu máy chưa có)
 
@@ -99,17 +100,19 @@ Sau khi cài xong, nếu mở PowerShell thông thường mà gõ `conda` báo l
 conda init powershell
 ```
 
-*(Chạy xong, tắt cửa sổ PowerShell đi mở lại là từ đó về sau gõ `conda` ở đâu cũng được)*
+_(Chạy xong, tắt cửa sổ PowerShell đi mở lại là từ đó về sau gõ `conda` ở đâu cũng được)_
 
 ### 4. Tạo môi trường và khởi động Notebook
 
 **Bước tạo môi trường ban đầu (Chỉ chạy 1 lần duy nhất khi mới clone dự án):**
+
 ```bash
 # Đứng tại thư mục gốc của dự án và chạy:
 conda env create -f environment.yml
 ```
 
 **Quy trình mở máy làm việc hàng ngày:**
+
 ```bash
 # 1. Kích hoạt môi trường của dự án
 conda activate ds-steam-game
@@ -118,7 +121,7 @@ conda activate ds-steam-game
 jupyter notebook
 ```
 
-*(Lưu ý nếu code trong **VS Code**: mở bất kỳ notebook nào trong thư mục `notebooks/`, bấm **Select Kernel** ở góc trên bên phải $\rightarrow$ chọn môi trường **`Python (ds-steam-game)`**)*
+_(Lưu ý nếu code trong **VS Code**: mở bất kỳ notebook nào trong thư mục `notebooks/`, bấm **Select Kernel** ở góc trên bên phải $\rightarrow$ chọn môi trường **`Python (ds-steam-game)`**)_
 
 ## Thứ tự làm việc với notebook
 
@@ -171,14 +174,14 @@ README chỉ cần làm bảng mục lục ngắn với tên/câu hỏi, ngườ
 không cần chép lại động cơ, phương pháp hay nội dung phân tích đã có trong
 notebook tương ứng.
 
-| Câu hỏi (ghi tiêu đề ngắn) | Người phụ trách | Notebook | Tiêu chí (D1–D6) |
-|---|---|---|---|
-| Q1 | Xuân Duy | `02_analysis_q1.ipynb` | Điền |
-| Q2 | Xuân Duy | `02_analysis_q2.ipynb` | Điền |
-| Q3 | Thanh Thúy | `02_analysis_q3.ipynb` | Điền |
-| Q4 | Thanh Thúy | `02_analysis_q4.ipynb` | Điền |
-| Q5 (ML) | Thanh Phong | `03_ml_q5.ipynb` | ML |
-| Q6 (ML) | Thanh Phong | `03_ml_q6.ipynb` | ML |
+| Câu hỏi (ghi tiêu đề ngắn) | Người phụ trách | Notebook               | Tiêu chí (D1–D6) |
+| -------------------------- | --------------- | ---------------------- | ---------------- |
+| Q1                         | Xuân Duy        | `02_analysis_q1.ipynb` | Điền             |
+| Q2                         | Xuân Duy        | `02_analysis_q2.ipynb` | Điền             |
+| Q3                         | Thanh Thúy      | `02_analysis_q3.ipynb` | Điền             |
+| Q4                         | Thanh Thúy      | `02_analysis_q4.ipynb` | Điền             |
+| Q5 (ML)                    | Thanh Phong     | `03_ml_q5.ipynb`       | ML               |
+| Q6 (ML)                    | Thanh Phong     | `03_ml_q6.ipynb`       | ML               |
 
 Thay Q1–Q6 bằng tiêu đề ngắn của câu hỏi tương ứng. Trước khi nộp, cập nhật
 README với họ tên/MSSV, bảng phân công, nguồn và giấy phép dữ liệu, phát hiện
