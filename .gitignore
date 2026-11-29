@@ -16,7 +16,9 @@ ollama-data
 # Cache
 
 __pycache__
+.ipynb_checkpoints/
 
 #
 *.docx
 *.pdf
+!slides.pdf
