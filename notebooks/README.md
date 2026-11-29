@@ -36,7 +36,7 @@ File dữ liệu không được push lên Git vì các thành viên đã có b�
 đặt file của mình tại:
 
 ```bash
-data/processed/StreamGames_Cleaned_01.csv
+data/processed/SteamGames_Clean.csv
 ```
 
 Không đổi tên file và không ghi đè lên dữ liệu gốc này. Để chắc chắn các thành
@@ -44,15 +44,15 @@ viên đang dùng cùng một phiên bản, kiểm tra mã SHA-256:
 
 - **Nếu dùng PowerShell:**
   ```powershell
-  Get-FileHash .\data\processed\StreamGames_Cleaned_01.csv -Algorithm SHA256
+  Get-FileHash .\data\processed\SteamGames_Clean.csv -Algorithm SHA256
   ```
 - **Nếu dùng Command Prompt (CMD):**
   ```cmd
-  certutil -hashfile .\data\processed\StreamGames_Cleaned_01.csv SHA256
+  certutil -hashfile .\data\processed\SteamGames_Clean.csv SHA256
   ```
 - **Nếu dùng Ubuntu / WSL / Linux:**
   ```bash
-  sha256sum data/processed/StreamGames_Cleaned_01.csv
+  sha256sum data/processed/SteamGames_Clean.csv
   ```
 
 Giá trị chuẩn của bản hiện tại:
