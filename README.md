@@ -84,7 +84,7 @@
 Trước khi chạy, hãy lấy dữ liệu từ link Google Drive được cung cấp bên dưới. Thư mục dữ liệu trên Google Drive có dạng
 ```
 data/
-|___ data/      # chứa các data cần thiết để chạy
+|___ data/      # chứa data cần thiết để chạy
 |___ chromadb/  # chứa vectordb
 ```
 
