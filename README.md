@@ -115,7 +115,17 @@ docker exec ollama ollama pull nomic-embed-text-v2-moe qwen3.5:2b
 
 > **Lưu ý:** `chroma-data/` (vector database đã tính sẵn) được chia sẻ riêng qua Google Drive vì không được commit lên Git. Tải về và đặt vào thư mục gốc dự án trước khi chạy notebook vectorDB.
 
+**Bước 7 có thể được bỏ** qua bằng cách tải các file dữ liệu trực tiếp từ link Google drive cung cấp sẵn ở bên dưới.
+```
+data/
+|___ data/      # chứa các data cần thiết để chạy
+|___ chromadb/  # chứa vectordb
+```
+
+Tải nó về **giải nén**, **đặt 2 file trong thư mục đó ở gốc thư mục dự án**
+
 ---
+
 
 ## 8. Hướng dẫn Chạy Notebook theo Thứ tự
 
@@ -162,8 +172,6 @@ NaN_FINALPROJECT_DATASCIENCE/
 │       ├── 022_preprocess1_vectordb.ipynb
 │       ├── 023_preprocess1_norm_impu.ipynb
 │       └── 024_preprocess1_deduplicate.ipynb
-├── benchmark/
-│   └── tags_retrieval.ipynb           ← Đánh giá hiệu năng ChromaDB retrieval
 └── slides.pdf                         ← Slide trình bày
 ```
 
@@ -188,3 +196,10 @@ NaN_FINALPROJECT_DATASCIENCE/
 - **Cách vượt qua:** Xây dựng pipeline chuẩn hóa dạng module trong `src/preprocess/`, kết hợp ChromaDB + Ollama (có benchmark riêng) để xử lý `Genres`/`Tags`, đồng thời dùng `StratifiedGroupKFold` / `GroupShuffleSplit` theo nhà phát triển và đưa toàn bộ tiền xử lý vào `scikit-learn Pipeline`.
 - **Bài học rút ra:** Chia tập đúng bản chất dữ liệu và phân tích lỗi (Error Analysis) mang lại nhiều thông tin thực tế hơn việc chỉ tối ưu điểm số — giúp phát hiện ra các ca game niêm yết giá ảo (*fake price*) và phần mềm bị gắn nhầm nhãn `game`.
 - **Cách sử dụng LLM:** Dùng LLM để hỗ trợ viết regex chuẩn hóa văn bản, tham khảo cách cài đặt *Grouped Permutation Importance* và kiểm tra *Concept Drift*; tự thiết kế cấu trúc pipeline, tự kiểm thử và tự tổng hợp đánh giá cho hai bài toán ML.
+
+
+## 11. Đường dẫn
+
+Google Drive chứa data: https://drive.google.com/drive/folders/1Jy80OMhUsyW5hm1OW9ucAydU08tgfJ0Q?usp=drive_link
+
+Link Github repository dự án: https://github.com/thanhThuy0806/NaN_FINALPROJECT_DATASCIENCE.git

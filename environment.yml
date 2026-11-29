@@ -1,4 +1,4 @@
-name: ds-steam-game
+name: ds-steam-game-2
 channels:
   - conda-forge
   - default
@@ -24,3 +24,5 @@ dependencies:
   - pip:
     - chromadb-client
     - emoji
+    - llama-index-llms-ollama
+    - llama-index-embeddings-ollama   
