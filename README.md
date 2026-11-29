@@ -25,7 +25,7 @@
 | **License**          | MIT License _(mô tả và ảnh thumbnail thuộc về nhà phát triển/Valve, chỉ dùng cho mục đích học tập)_                                                                                                                                           |
 | **Số dòng (gốc)**    | 29.931 dòng (29.789 `Appid` duy nhất)                                                                                                                                                                                                         |
 | **Số cột**           | 18 cột                                                                                                                                                                                                                                        |
-| **Sau làm sạch**     | 29.155 dòng × 22 cột (`SteamGames_Clean_3.csv`)                                                                                                                                                                                               |
+| **Sau làm sạch**     | 29.155 dòng × 22 cột (`SteamGames_Clean.csv`)                                                                                                                                                                                               |
 
 **Các cột chính:** `Appid`, `Name`, `Type`, `ReleaseDate`, `Genres`, `Developers`, `Publishers`, `Description`, `price`, `Tags`, `ReviewScore`, `PositiveReview`, `NegativeReview`, `OsRequirement`, `MemoryRequirement`, `CpuRequirement`, `Rank`, `Thumbnail`.
 
@@ -64,11 +64,12 @@
 
 ## 5. Kết quả Chính
 
-- **[Q1 — Xu hướng cấu hình phần cứng (2014–2025)]:** _[Xuân Duy điền kết quả chính từ `02_analysis_q1.ipynb`: tốc độ tăng `hw_index` theo quý và chênh lệch `pos_rate` giữa nhóm cấu hình cao/thấp trong cùng năm & thể loại.]_
-- **[Q2 — Tự phát hành vs. Nhà xuất bản bên thứ ba]:** _[Xuân Duy điền kết quả chính từ `02_analysis_q2.ipynb`: chênh lệch lượng review và `pos_rate` giữa game tự phát hành và qua publisher sau khi kiểm soát giá, năm, thể loại & cấu hình.]_
-- **Q3 - Mức độ tập trung review (2014–2025):** Dù số lượng game phát hành mỗi năm tăng ~7 lần (từ 629 game năm 2014 lên 4.436 game năm 2025 trên 20.512 game), không có bằng chứng thống kê rõ rệt cho thấy mức độ tập trung review tăng lên sau khi chuẩn hóa quy mô về mẫu con `N = 600` game/năm. Thị trường Steam vốn đã tập trung rất cao từ đầu (Top 10% game luôn chiếm 77%–89% tổng review).
-- **Q4 - Mức độ hài lòng theo thể loại:** Trên 19.446 game (`total_reviews >= 10`), sau khi kiểm soát giá, năm phát hành, F2P, Early Access, quy mô review và nhà phát triển kèm hiệu chỉnh đa kiểm định Benjamini–Hochberg ($q < 0{,}05$), chỉ có 3/10 thể loại khác biệt rõ rệt và giữ nguyên dấu ở cả 5 phân khúc giá: Indie cao hơn đáng kể, trong khi Action và Massively Multiplayer thấp hơn.
-- **[Q5 & Q6 (ML) — Dự đoán `pos_rate >= 90%` & Định giá game trả phí]:** _[Thanh Phong điền tóm tắt hiệu năng mô hình tốt nhất so với baseline, nhóm đặc trưng quan trọng nhất và nhóm game bị định giá cao/thấp nổi bật từ `03_ml_q5.ipynb` và `03_ml_q6.ipynb`.]_
+- **Q1 — Xu hướng cấu hình phần cứng & đánh giá người chơi (2014–2026):** Yêu cầu cấu hình tối thiểu trên Steam tăng đều suốt 12 năm: chỉ số tổng hợp `hw_index` trung vị tăng hơn **3,4 lần** (từ `0,182` ở `2014Q1` lên `0,623` ở `2026Q1`), RAM tối thiểu đi theo từng nấc `1 GB → 2 GB → 4 GB` (nhóm ghi rõ model CPU lên tới `8 GB` giai đoạn 2025–2026). Khi đặt các game vào cùng năm và cùng thể loại (`121` ô / `15.448` game), nhóm cấu hình nặng có tỷ lệ đánh giá tích cực thấp hơn nhóm nhẹ **−4,30 điểm %** (`95% CI: [−4,50; −4,09]`, $p < 0{,}001$), lặp lại ở `9/10` thể loại và `94,2%` số ô (chênh mạnh nhất ở Racing: `−7,23` điểm %), đặc biệt nới rộng rõ từ năm 2023 trở đi.
+- **Q2 — Tự phát hành vs. Nhà xuất bản bên thứ ba:** Khi so sánh công bằng trong cùng 4 điều kiện (`era × price_tier × hw_tier × genre`), game tự phát hành nhìn chung có ít review hơn một chút (**`0,85x`** trên `19.577` game) nhưng lại được khen cao hơn (**`+1,45` điểm %** trên `15.584` game). Điểm đáng chú ý là bức tranh đổi chiều theo tầm giá: ở nhóm dưới `$20`, nhà xuất bản giúp kéo thêm lượng review (`0,78x`–`0,83x`) nhưng game tự phát hành được cộng đồng chấm thoáng tay hơn (`+1,28`–`+1,67` điểm %); còn từ `$20+` trở lên, game tự phát hành lại nhỉnh hơn ở cả lượng review (**`1,22x`**) lẫn tỷ lệ khen (**`+2,13` điểm %**).
+- **Q3 — Mức độ tập trung review (2014–2025):** Dù số lượng game phát hành mỗi năm tăng ~7 lần (từ 629 game năm 2014 lên 4.436 game năm 2025 trên 20.512 game), không có bằng chứng thống kê rõ rệt cho thấy mức độ tập trung review tăng lên sau khi chuẩn hóa quy mô về mẫu con `N = 600` game/năm. Thị trường Steam vốn đã tập trung rất cao từ đầu (Top 10% game luôn chiếm 77%–89% tổng review).
+- **Q4 — Mức độ hài lòng theo thể loại:** Trên 19.446 game (`total_reviews >= 10`), sau khi kiểm soát giá, năm phát hành, F2P, Early Access, quy mô review và nhà phát triển kèm hiệu chỉnh đa kiểm định Benjamini–Hochberg ($q < 0{,}05$), chỉ có 3/10 thể loại khác biệt rõ rệt và giữ nguyên dấu ở cả 5 phân khúc giá: Indie cao hơn đáng kể, trong khi Action và Massively Multiplayer thấp hơn.
+- **Q5 (ML) — Dự đoán game đạt `pos_rate >= 90%` trước khi ra mắt:** Chỉ dùng thông tin có sẵn lúc phát hành (chia tập theo nhà phát triển để tránh rò rỉ dữ liệu), cả `Logistic Regression` (`Test PR-AUC = 0,4954`, `F1 = 0,5274`) và `LightGBM` (`Test PR-AUC = 0,4981`, `F1 = 0,5245`) đều vượt rõ mốc `DummyClassifier` (`PR-AUC = 0,3413`, tăng ~45%). Nhóm chọn `Logistic Regression` để diễn giải vì gọn nhẹ mà hiệu năng gần như ngang bằng. Ba nhóm yếu tố ảnh hưởng mạnh nhất là **Thể loại & loại app (`Genres & Type`)**, **Phần cứng (`Hardware`)** và **Thời điểm phát hành (`Release Time`)** — trong đó game Indie/tự phát hành dễ đạt mốc `>= 90%` hơn, còn RAM yêu cầu cao hoặc thể loại phức tạp (MMO, Strategy, RPG) dễ bị chấm gắt hơn.
+- **Q6 (ML) — Dự đoán giá bán game trả phí (`price > 0`) & phân tích lệch giá:** `LightGBM (Tuned)` cho kết quả tốt nhất trên tập Test độc lập với `MAE (log) = 0,5121` (giảm `22,1%` so với `Dummy Median`), $R^2 = 0{,}3692$, sai số thực tế **MAE = `$6,75`** và **Median AE = `$4,04`** (dự đoán sát nhất ở phân khúc phổ thông `$5–$10` với `MAE = $2,91`). Giá bán chịu ảnh hưởng lớn nhất từ **Mô tả game (`Description`)** và **Thể loại (`Genres & Type`)**. Khi soi phần dư, nhóm `Action`, `Violent`, `Gore` có xu hướng định giá thấp hơn dự đoán (`95% CI < 0`); còn các ca đắt bất thường rơi vào game niêm yết giá ảo (*fake price*), phần mềm thương mại bị gắn nhầm nhãn `game` hoặc gói DLC MMO giá cao.
 - **Phát hiện bất ngờ nhất (Q3 - Mốc Steam Direct 2017):** Trái với kỳ vọng phổ biến rằng việc mở cửa Steam Direct (2017) làm lượt quan tâm dồn mạnh hơn vào nhóm siêu phẩm, chênh lệch dương giữa giai đoạn 2017-2025 và 2014-2016 thực chất bị kéo bởi năm 2014 thấp bất thường. Khi bỏ năm 2014 để so 2017-2025 với 2015-2016, chênh lệch đổi dấu sang âm nhẹ trên cả 3 chỉ số, đồng thời khi loại 2 năm gần nhất (2024-2025), xu hướng tăng gần như biến mất ($p \ge 0{,}86$).
 
 **Hạn chế:**
@@ -128,10 +129,10 @@ docker exec ollama ollama pull nomic-embed-text-v2-moe qwen3.5:2b
 7. notebooks/03_ml_q6.ipynb                    ← ML Q6 (Thanh Phong)
 ```
 
-**Dữ liệu đầu vào chung:** `data/processed/StreamGames_Cleaned_01.csv`
+**Dữ liệu đầu vào:**
 
-- SHA-256: `7DE4DF5D2C80097DAE14249F22C93F6DDFC192B9E3524D248227DAE1B222EE3E`
-- Kiểm tra: `Get-FileHash .\data\processed\StreamGames_Cleaned_01.csv -Algorithm SHA256` (PowerShell)
+1. Tải dữ liệu gốc `SteamGames.csv` từ [Kaggle — Steam Game Clean](https://www.kaggle.com/datasets/newnguyn/steam-game-clean) và đặt vào `data/raw/SteamGames.csv` (dùng cho `01_collection_exploration.ipynb`).
+2. Đặt tập dữ liệu đã làm sạch (`29.155` dòng × `22` cột) vào `data/processed/SteamGames_Clean.csv` — toàn bộ 6 notebook phân tích (`Q1`–`Q6`) đều đọc chung từ đường dẫn này.
 
 > **Notebook preprocessing** (`notebooks/preprocessing_experiments/021–024`) là pipeline tạo ra file cleaned trên. Không bắt buộc chạy lại — bắt đầu từ file cleaned dùng chung là đủ.
 
@@ -165,3 +166,25 @@ NaN_FINALPROJECT_DATASCIENCE/
 │   └── tags_retrieval.ipynb           ← Đánh giá hiệu năng ChromaDB retrieval
 └── slides.pdf                         ← Slide trình bày
 ```
+
+---
+
+## 10. Tự đánh giá Cá nhân (Individual Reflection)
+
+### Phạm Xuân Duy (24120295) — Q1 & Q2
+- **Khó khăn gặp phải:** Dữ liệu phần cứng (`MemoryRequirement`, `CPU_Rank`) có nhiều giá trị bất thường hoặc mặc định (`CPU_Rank = 2500`, RAM sai đơn vị), dễ làm sai lệch kết luận; ngoài ra khi so sánh trực tiếp giữa hai nhóm rất dễ dính bẫy biến gây nhiễu (ví dụ game mới thường nặng hơn hoặc game `$20+` có hành vi khác game giá rẻ).
+- **Cách vượt qua:** Chủ động kiểm tra phân phối từng biến, thiết kế bảng ô kiểm soát nhiều chiều (`year × genre` ở Q1 và 4 chiều ở Q2), chuẩn hóa về `pos_adj` / `log_rev_adj` và chạy thêm các kịch bản kiểm tra độ vững (bỏ giá trị nghi ngờ, đổi ngưỡng review, đổi định nghĩa tự phát hành).
+- **Bài học rút ra:** Hiểu rõ hơn tầm quan trọng của việc kiểm soát biến nhiễu, không chỉ nhìn `p-value` trên mẫu lớn mà phải đi kèm độ lớn tác động thực tế (`Δ`, tỷ số `10^Δ`) và khoảng tin cậy Bootstrap 95%.
+- **Cách sử dụng LLM:** Dùng LLM như gia sư để giải thích bản chất các kiểm định thống kê, gợi ý cú pháp vẽ biểu đồ và rà soát lỗi kỹ thuật trong notebook; tự kiểm chứng toàn bộ số liệu và tự quyết định ngưỡng lọc, chỉ số giữ lại cũng như phần diễn giải kết quả.
+
+### Hà Lê Thanh Thúy (24120461) — Data Collection, EDA, Q3 & Q4
+- **Khó khăn gặp phải:** Tập dữ liệu gốc có các điểm dễ gây nhầm lẫn như `price = 0` lẫn giữa game miễn phí và thiếu giá, trùng `Appid` bị ẩn do cột `Rank`, hay xu hướng tăng của chỉ số tập trung ở Q3 thực chất bị kéo bởi quy mô mẫu tăng và năm 2014 thấp bất thường.
+- **Cách vượt qua:** Kiểm tra chéo trên dữ liệu thô, tách riêng nhóm `Unknown`, chuẩn hóa cỡ mẫu bằng lấy mẫu con `N = 600` game/năm kèm bootstrap có hoàn lại cho Q3, và áp dụng hồi quy WLS đa biến kèm hiệu chỉnh đa kiểm định Benjamini–Hochberg cho Q4.
+- **Bài học rút ra:** Một phát hiện ban đầu tưởng rõ ràng có thể đảo chiều hoàn toàn khi kiểm tra độ nhạy (như mốc Steam Direct 2017); sự chặt chẽ trong bước EDA và kiểm tra độ vững giúp tránh kết luận vội vàng.
+- **Cách sử dụng LLM:** Dùng LLM để tham khảo khung phương pháp, rà soát lỗi kỹ thuật (như công thức bootstrap, lỗi trùng cột trong vòng lặp D6) và ôn tập khái niệm thống kê; tự chạy kiểm chứng mọi con số trên dữ liệu thực tế và tự rút gọn mô hình cho dễ thuyết trình.
+
+### Lê Thanh Phong (24120409) — Pipeline Preprocessing, Q5 & Q6 (ML)
+- **Khó khăn gặp phải:** Dữ liệu phần cứng và thể loại/tags ở dạng văn bản tự do, thiếu và không đồng nhất; khi làm bài toán ML phải tránh rò rỉ dữ liệu từ các cột hậu phát hành và tránh việc cùng một nhà phát triển xuất hiện ở cả Train lẫn Test.
+- **Cách vượt qua:** Xây dựng pipeline chuẩn hóa dạng module trong `src/preprocess/`, kết hợp ChromaDB + Ollama (có benchmark riêng) để xử lý `Genres`/`Tags`, đồng thời dùng `StratifiedGroupKFold` / `GroupShuffleSplit` theo nhà phát triển và đưa toàn bộ tiền xử lý vào `scikit-learn Pipeline`.
+- **Bài học rút ra:** Chia tập đúng bản chất dữ liệu và phân tích lỗi (Error Analysis) mang lại nhiều thông tin thực tế hơn việc chỉ tối ưu điểm số — giúp phát hiện ra các ca game niêm yết giá ảo (*fake price*) và phần mềm bị gắn nhầm nhãn `game`.
+- **Cách sử dụng LLM:** Dùng LLM để hỗ trợ viết regex chuẩn hóa văn bản, tham khảo cách cài đặt *Grouped Permutation Importance* và kiểm tra *Concept Drift*; tự thiết kế cấu trúc pipeline, tự kiểm thử và tự tổng hợp đánh giá cho hai bài toán ML.

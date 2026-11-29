@@ -7,6 +7,10 @@ dependencies:
   - pip
   - numpy
   - pandas
+  - scipy
+  - scikit-learn
+  - statsmodels
+  - requests
   - matplotlib
   - seaborn=0.13
   - missingno=0.5
@@ -17,5 +21,6 @@ dependencies:
   - notebook
   - jupyter
   - lightgbm=4.7
-pip:
-  - chromadb-client
+  - pip:
+    - chromadb-client
+    - emoji
